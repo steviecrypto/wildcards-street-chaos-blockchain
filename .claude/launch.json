@@ -6,6 +6,13 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "wildcards-v24",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--config", "vite-newest-v24.config.js"],
+      "port": 5214,
+      "url": "http://localhost:5214/"
     }
   ]
 }
