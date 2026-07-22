@@ -24,6 +24,7 @@
   },
   "homepage": "https://github.com/steviecrypto/wildcards-street-chaos-blockchain#readme",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "phaser": "^3.90.0"
   },
   "devDependencies": {
