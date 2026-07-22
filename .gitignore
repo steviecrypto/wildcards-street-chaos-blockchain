@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-*/
+scratch/
+.claude/settings.local.json
+.vercel/
+__pycache__/

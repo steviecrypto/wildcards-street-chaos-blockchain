@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npx vite build --config vite-newest-v24.config.js && cp dist-newest-v24/index-newest-v24.html dist-newest-v24/index.html && cp -r assets/. dist-newest-v24/assets/",
+  "installCommand": "npm install",
+  "outputDirectory": "dist-newest-v24"
+}

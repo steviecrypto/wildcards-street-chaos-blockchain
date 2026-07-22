@@ -1,0 +1,135 @@
+{
+  "frames": {
+    "super_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "sourceSize": {
+        "w": 360,
+        "h": 540
+      }
+    },
+    "super_1": {
+      "frame": {
+        "x": 360,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "sourceSize": {
+        "w": 360,
+        "h": 540
+      }
+    },
+    "super_2": {
+      "frame": {
+        "x": 720,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "sourceSize": {
+        "w": 360,
+        "h": 540
+      }
+    },
+    "super_3": {
+      "frame": {
+        "x": 1080,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "sourceSize": {
+        "w": 360,
+        "h": 540
+      }
+    },
+    "super_4": {
+      "frame": {
+        "x": 1440,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "sourceSize": {
+        "w": 360,
+        "h": 540
+      }
+    },
+    "super_5": {
+      "frame": {
+        "x": 1800,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 540
+      },
+      "sourceSize": {
+        "w": 360,
+        "h": 540
+      }
+    }
+  },
+  "meta": {
+    "app": "Wildcards Street Chaos V7 fixed-origin repacker",
+    "version": "1.0",
+    "image": "mrstevie_smoke_super_v7_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2160,
+      "h": 540
+    },
+    "scale": "1"
+  }
+}

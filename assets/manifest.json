@@ -1,0 +1,22 @@
+{
+  "images": {
+    "bg_school": "assets/backgrounds/school.png",
+    "bg_pier": "assets/backgrounds/pier.png",
+    "bg_title": "assets/backgrounds/title.png",
+    "bg_select": "assets/backgrounds/select.png",
+    "ui_hitspark": "assets/ui/hitspark.png",
+    "ui_go": "assets/ui/go_arrow.png",
+    "portrait_wetguy": "assets/portraits/wetguy.png",
+    "portrait_gully": "assets/portraits/gully.png",
+    "portrait_mrstevie": "assets/portraits/mrstevie.png",
+    "portrait_hemi": "assets/portraits/hemi.png"
+  },
+  "atlases": {
+    "mrstevie": ["assets/sprites/mrstevie.png", "assets/sprites/mrstevie.json"],
+    "wetguy": ["assets/sprites/wetguy.png", "assets/sprites/wetguy.json"],
+    "gully": ["assets/sprites/gully.png", "assets/sprites/gully.json"],
+    "hemi": ["assets/sprites/hemi.png", "assets/sprites/hemi.json"],
+    "bully": ["assets/sprites/bully.png", "assets/sprites/bully.json"],
+    "bruiser": ["assets/sprites/bruiser.png", "assets/sprites/bruiser.json"]
+  }
+}

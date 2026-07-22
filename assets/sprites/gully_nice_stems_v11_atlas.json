@@ -1,0 +1,176 @@
+{
+  "frames": {
+    "super_0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 440
+      }
+    },
+    "super_1": {
+      "frame": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 440
+      }
+    },
+    "super_2": {
+      "frame": {
+        "x": 800,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 440
+      }
+    },
+    "super_3": {
+      "frame": {
+        "x": 1200,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 440
+      }
+    },
+    "super_4": {
+      "frame": {
+        "x": 1600,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 440
+      }
+    },
+    "super_5": {
+      "frame": {
+        "x": 2000,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 440
+      }
+    },
+    "super_6": {
+      "frame": {
+        "x": 2400,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 440
+      }
+    },
+    "super_7": {
+      "frame": {
+        "x": 2800,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 440
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 440
+      }
+    }
+  },
+  "meta": {
+    "app": "Wildcards Street Chaos Nice Stems V11 repacker",
+    "version": "1.0",
+    "image": "gully_nice_stems_v11_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 3200,
+      "h": 440
+    },
+    "scale": "1",
+    "groundY": 436
+  }
+}
