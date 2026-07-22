@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics';
 import Phaser from 'phaser';
 import { GAME_W, GAME_H } from './constants.js';
 import BootScene from './scenes/BootScene.js';
@@ -5,6 +6,9 @@ import TitleScene from './scenes/TitleScene.js';
 import SelectScene from './scenes/SelectScene.js';
 import GameScene from './scenes/GameScene.js';
 import HudScene from './scenes/HudScene.js';
+
+// Initialize Vercel Web Analytics
+inject();
 
 window.game = new Phaser.Game({
   type: Phaser.AUTO,
