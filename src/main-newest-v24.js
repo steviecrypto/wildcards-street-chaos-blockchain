@@ -3,11 +3,12 @@ import { GAME_H, GAME_W } from './constants.js';
 import { walletSessionV21 } from './solana/WalletSessionV21.js';
 import { solanaBalanceServiceV22 } from './solana/SolanaBalanceServiceV22.js';
 import { walletAccessServiceV23 } from './solana/WalletAccessServiceV23.js';
-import BootSceneNewestV20 from './scenes/BootSceneNewestV20.js';
-import GameSceneNewestV23 from './scenes/GameSceneNewestV23.js';
-import HudSceneNewestV23 from './scenes/HudSceneNewestV23.js';
+import { musicServiceV25 } from './audio/MusicServiceV25.js';
+import BootSceneNewestV25 from './scenes/BootSceneNewestV25.js';
+import GameSceneNewestV25 from './scenes/GameSceneNewestV25.js';
+import HudSceneNewestV25 from './scenes/HudSceneNewestV25.js';
 import SelectSceneV23 from './scenes/SelectSceneV23.js';
-import TitleSceneNewestV24 from './scenes/TitleSceneNewestV24.js';
+import TitleSceneNewestV25 from './scenes/TitleSceneNewestV25.js';
 
 solanaBalanceServiceV22.start(walletSessionV21);
 walletAccessServiceV23.start(walletSessionV21);
@@ -15,6 +16,7 @@ window.WILDCARDS_BUILD = 'NEWEST_V24_VISIBLE_WILD_CA';
 window.WILDCARDS_WALLET = walletSessionV21;
 window.WILDCARDS_BALANCES = solanaBalanceServiceV22;
 window.WILDCARDS_ACCESS = walletAccessServiceV23;
+window.WILDCARDS_MUSIC = musicServiceV25;
 window.game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
@@ -25,6 +27,6 @@ window.game = new Phaser.Game({
   fps: { target: 60, forceSetTimeOut: false, smoothStep: true },
   input: { gamepad: true },
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [BootSceneNewestV20, TitleSceneNewestV24, SelectSceneV23, GameSceneNewestV23, HudSceneNewestV23],
+  scene: [BootSceneNewestV25, TitleSceneNewestV25, SelectSceneV23, GameSceneNewestV25, HudSceneNewestV25],
 });
 
