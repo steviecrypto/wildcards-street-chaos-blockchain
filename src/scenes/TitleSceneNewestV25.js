@@ -11,6 +11,7 @@ import TitleSceneNewestV24 from './TitleSceneNewestV24.js';
 const SUPERSEDED_HEADING_V25 = /^NEWEST V2[123]\b/;
 const SUPERSEDED_SUBTITLES_V25 = new Set([
   'PLAY FREE AS GUEST  •  PHANTOM IS OPTIONAL',
+  'PLAY FREE AS GUEST  •  SOLANA WALLET OPTIONAL',
   'GUEST PLAY FREE  •  READ-ONLY SOL / $WILD / USDC',
 ]);
 
@@ -152,9 +153,9 @@ export default class TitleSceneNewestV25 extends TitleSceneNewestV24 {
 
   styleModeButtonV25(button, centerY) {
     if (!button) return;
-    button.panel.setPosition(GAME_W / 2, centerY).setSize(340, 46);
-    button.heading.setPosition(GAME_W / 2, centerY - 8).setFontSize(20).setStroke('#000000', 5);
-    button.subheading.setPosition(GAME_W / 2, centerY + 14).setFontSize(11).setStroke('#000000', 3);
+    button.panel.setPosition(GAME_W / 2, centerY).setSize(420, 46);
+    button.heading.setPosition(GAME_W / 2, centerY - 8).setFontSize(19).setStroke('#000000', 5);
+    button.subheading.setPosition(GAME_W / 2, centerY + 14).setFontSize(10).setStroke('#000000', 3);
     // Resizing a shape leaves the old input hit area behind; rebuild both.
     button.panel.setInteractive({ useHandCursor: true });
     button.heading.setInteractive({ useHandCursor: true });
