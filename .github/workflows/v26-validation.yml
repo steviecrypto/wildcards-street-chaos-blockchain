@@ -1,0 +1,29 @@
+name: V26 MrStevie validation
+
+on:
+  push:
+    branches:
+      - mrstevie-motion-v26
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run MrStevie isolation tests
+        run: npx vitest run tests/logic/mrstevieV26.test.js
+
+      - name: Build V26 blockchain edition
+        run: npx vite build --config vite-newest-v26.config.js
+
