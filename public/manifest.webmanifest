@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Wildcards: Street Chaos",
+  "short_name": "Street Chaos",
+  "description": "A Solana-powered pixel-art beat-'em-up with guest, wallet, and $WILD-holder access.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#09030f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/wildcards-seeker-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
