@@ -1,0 +1,44 @@
+name: V26 MrStevie validation
+
+on:
+  push:
+    branches:
+      - mrstevie-motion-v26
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run MrStevie isolation tests
+        run: npx vitest run tests/logic/mrstevieV26.test.js
+
+      - name: Build V26 blockchain edition
+        run: npx vite build --config vite-newest-v26.config.js
+
+      - name: Package complete V26 source
+        run: |
+          zip -r WildcardsStreetChaos-Complete-Newest-V26-MrStevieMotion.zip . \
+            -x '.git/*' \
+            -x 'node_modules/*' \
+            -x 'dist-newest-v26/*'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WildcardsStreetChaos-Complete-Newest-V26-MrStevieMotion
+          path: WildcardsStreetChaos-Complete-Newest-V26-MrStevieMotion.zip
+          if-no-files-found: error
