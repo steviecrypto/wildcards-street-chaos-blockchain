@@ -1,7 +1,7 @@
 {
   "name": "wildcardsstreetchaos",
   "version": "1.0.0",
-  "description": "",
+  "description": "Wildcards: Street Chaos — Solana Seeker-ready Phaser game",
   "main": "index.js",
   "directories": {
     "doc": "docs"
@@ -15,15 +15,22 @@
     "type": "git",
     "url": "git+https://github.com/steviecrypto/wildcards-street-chaos-blockchain.git"
   },
-  "keywords": [],
+  "keywords": [
+    "solana",
+    "seeker",
+    "phaser",
+    "game"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/steviecrypto/wildcards-street-chaos-blockchain/issues"
   },
-  "homepage": "https://github.com/steviecrypto/wildcards-street-chaos-blockchain#readme",
+  "homepage": "https://wildcards-street-chaos-blockchain.vercel.app/",
   "dependencies": {
+    "@solana-mobile/wallet-standard-mobile": "^0.5.3",
+    "@wallet-standard/app": "^1.1.1",
     "phaser": "^3.90.0"
   },
   "devDependencies": {
