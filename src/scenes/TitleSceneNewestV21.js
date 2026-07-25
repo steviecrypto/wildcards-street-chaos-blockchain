@@ -59,7 +59,7 @@ export default class TitleSceneNewestV21 extends Phaser.Scene {
       fontFamily: 'monospace', fontSize: 25, fontStyle: 'bold',
       color: '#c5a7ff', stroke: '#000', strokeThickness: 7,
     }).setOrigin(0.5).setDepth(40);
-    this.add.text(GAME_W / 2, 82, 'PLAY FREE AS GUEST  •  PHANTOM IS OPTIONAL', {
+    this.add.text(GAME_W / 2, 82, 'PLAY FREE AS GUEST  •  SOLANA WALLET OPTIONAL', {
       fontFamily: 'monospace', fontSize: 17, fontStyle: 'bold',
       color: '#ffffff', stroke: '#000', strokeThickness: 5,
     }).setOrigin(0.5).setDepth(40);
@@ -74,7 +74,7 @@ export default class TitleSceneNewestV21 extends Phaser.Scene {
       onSelect: () => { this.selectedModeV21 = 0; this.activateModeV21(); },
     });
     this.walletButtonV21 = this.makeModeButtonV21({
-      y: 590, title: 'CONNECT PHANTOM', detail: 'SOLANA PUBLIC ADDRESS ONLY  •  PRESS P', color: COLORS.wallet,
+      y: 590, title: 'CONNECT SOLANA WALLET', detail: 'PHANTOM / SEED VAULT / MWA  •  PRESS P', color: COLORS.wallet,
       onSelect: () => { this.selectedModeV21 = 1; this.activateModeV21(); },
     });
     this.helpV21 = this.add.text(GAME_W / 2, 673, '↑/↓ SELECT  •  ENTER CONFIRM  •  X DISCONNECT WALLET', {
@@ -115,17 +115,19 @@ export default class TitleSceneNewestV21 extends Phaser.Scene {
       return;
     }
 
-    this.walletStatusV21?.setText('WAITING FOR PHANTOM APPROVAL…').setColor('#fff36b');
-    const result = await walletSessionV21.connectPhantom();
+    this.walletStatusV21?.setText('WAITING FOR WALLET APPROVAL…').setColor('#fff36b');
+    const result = await walletSessionV21.connectWallet();
     if (result.ok) {
       this.scene.start('Select');
     } else if (result.reason === 'missing') {
-      this.walletStatusV21?.setText('PHANTOM NOT FOUND • OPENING INSTALL PAGE').setColor('#ffcf66');
-      window.open(result.installUrl, '_blank', 'noopener,noreferrer');
+      this.walletStatusV21?.setText('NO COMPATIBLE SOLANA WALLET FOUND').setColor('#ffcf66');
+      if (!walletSessionV21.snapshot().mobileWalletAdapter) {
+        window.open(result.installUrl, '_blank', 'noopener,noreferrer');
+      }
     } else if (result.reason === 'rejected') {
       this.walletStatusV21?.setText('CONNECTION CANCELED • GUEST PLAY IS STILL AVAILABLE').setColor('#ffcf66');
     } else {
-      this.walletStatusV21?.setText('PHANTOM CONNECTION FAILED • TRY AGAIN OR PLAY AS GUEST').setColor('#ff7b72');
+      this.walletStatusV21?.setText('WALLET CONNECTION FAILED • TRY AGAIN OR PLAY AS GUEST').setColor('#ff7b72');
     }
   }
 
@@ -139,7 +141,7 @@ export default class TitleSceneNewestV21 extends Phaser.Scene {
     if (!this._walletScreenShownV21) return;
     const snapshot = walletSessionV21.snapshot();
     const connectedText = snapshot.connected
-      ? `PHANTOM CONNECTED: ${snapshot.shortAddress}  •  ${snapshot.network.toUpperCase()}`
+      ? `${(snapshot.walletName || 'SOLANA WALLET').toUpperCase()} CONNECTED: ${snapshot.shortAddress}  •  ${snapshot.network.toUpperCase()}`
       : `SOLANA READY  •  ${SOLANA_V21.transactionsEnabled ? 'TRANSACTIONS ENABLED' : 'NO TRANSACTIONS OR FEES'}`;
     this.walletStatusV21.setText(connectedText).setColor(snapshot.connected ? '#83ffbd' : '#d8c8ff');
     for (const [index, button] of [this.guestButtonV21, this.walletButtonV21].entries()) {
@@ -150,11 +152,10 @@ export default class TitleSceneNewestV21 extends Phaser.Scene {
     }
     if (snapshot.connected) {
       this.walletButtonV21.heading.setText(`CONTINUE WITH ${snapshot.shortAddress}`);
-      this.walletButtonV21.subheading.setText('PHANTOM CONNECTED  •  PRESS P OR ENTER');
+      this.walletButtonV21.subheading.setText(`${(snapshot.walletName || 'SOLANA WALLET').toUpperCase()} CONNECTED  •  PRESS P OR ENTER`);
     } else {
-      this.walletButtonV21.heading.setText('CONNECT PHANTOM');
-      this.walletButtonV21.subheading.setText('SOLANA PUBLIC ADDRESS ONLY  •  PRESS P');
+      this.walletButtonV21.heading.setText('CONNECT SOLANA WALLET');
+      this.walletButtonV21.subheading.setText('PHANTOM / SEED VAULT / MWA  •  PRESS P');
     }
   }
 }
-
