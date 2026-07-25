@@ -1,20 +1,38 @@
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-store">
-<meta name="theme-color" content="#09030f">
-<title>Wildcards: Street Chaos — V24 Verified $WILD Edition</title>
-<style>
-  html,body{margin:0;background:#000;height:100%;overflow:hidden}
-  #game{height:100%;display:grid;place-items:center}
-</style>
-<div id="game"></div>
-<script type="module" src="/src/main-newest-v24.js"></script>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <meta name="theme-color" content="#09030f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Wildcards: Street Chaos — a Solana-powered pixel-art beat-'em-up.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/wildcards-seeker-icon.svg" type="image/svg+xml">
+  <title>Wildcards: Street Chaos — V24 Verified $WILD Edition</title>
+  <style>
+    html,body{margin:0;background:#000;height:100%;overflow:hidden;overscroll-behavior:none}
+    body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left)}
+    #game{height:100%;display:grid;place-items:center;touch-action:none}
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script type="module" src="/src/main-newest-v24.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>
 
-<!-- Vercel Web Analytics -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+  <!-- Vercel Web Analytics -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 
-<!-- Vercel Speed Insights -->
-<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
-<script defer src="/_vercel/speed-insights/script.js"></script>
-
+  <!-- Vercel Speed Insights -->
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
