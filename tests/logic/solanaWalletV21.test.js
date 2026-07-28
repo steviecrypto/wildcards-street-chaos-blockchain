@@ -29,20 +29,31 @@ describe('V21 optional Solana and Phantom wallet mode', () => {
 
   it('requests trusted reconnect without opening a permission popup', async () => {
     const session = new WalletSessionV21();
-    session.provider = {
+    const provider = {
       connect: vi.fn().mockResolvedValue({ publicKey: { toString: () => 'TrustedAddress123' } }),
     };
+    // Seeker's eagerConnect re-reads the injected provider so it can fall back
+    // to Mobile Wallet Adapter, so stub the lookup rather than the field.
+    session.getInjectedProvider = () => provider;
     const result = await session.eagerConnect();
     expect(result.ok).toBe(true);
-    expect(session.provider.connect).toHaveBeenCalledWith({ onlyIfTrusted: true });
+    expect(provider.connect).toHaveBeenCalledWith({ onlyIfTrusted: true });
   });
 
-  it('keeps Guest and Phantom as separate choices on the title screen', () => {
+  it('keeps Guest and wallet as separate choices on the title screen', () => {
     const title = fs.readFileSync(path.join(root, 'src/scenes/TitleSceneNewestV21.js'), 'utf8');
     expect(title).toContain('PLAY AS GUEST');
-    expect(title).toContain('CONNECT PHANTOM');
-    expect(title).toContain('walletSessionV21.connectPhantom()');
+    // Seeker supports Phantom, Seed Vault, and MWA, so the button is generic.
+    expect(title).toContain('CONNECT SOLANA WALLET');
+    expect(title).toContain('walletSessionV21.connectWallet()');
     expect(title).toContain("this.scene.start('Select')");
+  });
+
+  it('keeps connectPhantom working as an alias so older callers do not break', () => {
+    const session = new WalletSessionV21();
+    session.connectWallet = vi.fn().mockResolvedValue({ ok: true });
+    session.connectPhantom();
+    expect(session.connectWallet).toHaveBeenCalled();
   });
 
   it('preserves the complete V20 gameplay stack', () => {

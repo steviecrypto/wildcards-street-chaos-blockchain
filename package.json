@@ -1,7 +1,7 @@
 {
   "name": "wildcardsstreetchaos",
   "version": "1.0.0",
-  "description": "Wildcards: Street Chaos — Solana Seeker-ready Phaser game",
+  "description": "Wildcards: Street Chaos Seeker - Solana Mobile (Seeker) build of the Phaser game",
   "main": "index.js",
   "directories": {
     "doc": "docs"
