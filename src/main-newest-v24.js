@@ -4,9 +4,9 @@ import { walletSessionV21 } from './solana/WalletSessionV21.js';
 import { solanaBalanceServiceV22 } from './solana/SolanaBalanceServiceV22.js';
 import { walletAccessServiceV23 } from './solana/WalletAccessServiceV23.js';
 import { musicServiceV25 } from './audio/MusicServiceV25.js';
-import BootSceneNewestV25 from './scenes/BootSceneNewestV25.js';
-import GameSceneNewestV25 from './scenes/GameSceneNewestV25.js';
-import HudSceneNewestV25 from './scenes/HudSceneNewestV25.js';
+import BootSceneNewestV26 from './scenes/BootSceneNewestV26.js';
+import GameSceneNewestV26 from './scenes/GameSceneNewestV26.js';
+import HudSceneNewestV26 from './scenes/HudSceneNewestV26.js';
 import SelectSceneV23 from './scenes/SelectSceneV23.js';
 import TitleSceneNewestV25 from './scenes/TitleSceneNewestV25.js';
 
@@ -27,6 +27,6 @@ window.game = new Phaser.Game({
   fps: { target: 60, forceSetTimeOut: false, smoothStep: true },
   input: { gamepad: true },
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [BootSceneNewestV25, TitleSceneNewestV25, SelectSceneV23, GameSceneNewestV25, HudSceneNewestV25],
+  scene: [BootSceneNewestV26, TitleSceneNewestV25, SelectSceneV23, GameSceneNewestV26, HudSceneNewestV26],
 });
 

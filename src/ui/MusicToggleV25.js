@@ -14,8 +14,9 @@ export function createMusicToggleV25(scene, x, y, { originX = 0, originY = 1, de
     .setDepth(depth)
     .setInteractive({ useHandCursor: true });
 
+  // Labelled SOUND, not MUSIC: this switch also gates the combat SFX.
   const unsubscribe = musicServiceV25.subscribe((enabled) => {
-    label.setText(enabled ? '♪ MUSIC: ON  (M)' : '♪ MUSIC: OFF  (M)');
+    label.setText(enabled ? '♪ SOUND: ON  (M)' : '♪ SOUND: OFF  (M)');
     label.setColor(enabled ? '#83ffbd' : '#9aa0a6');
   });
 
