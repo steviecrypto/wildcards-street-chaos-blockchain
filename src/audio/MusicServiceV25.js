@@ -73,6 +73,17 @@ class MusicServiceV25 {
     for (const sound of this.sounds.values()) if (sound.isPlaying) sound.stop();
   }
 
+  // Used by the in-game pause screen, which resumes the same track mid-bar
+  // rather than restarting it.
+  pause() {
+    for (const sound of this.sounds.values()) if (sound.isPlaying) sound.pause();
+  }
+
+  resume() {
+    if (!this.enabled) return;
+    for (const sound of this.sounds.values()) if (sound.isPaused) sound.resume();
+  }
+
   setEnabled(enabled) {
     if (this.enabled === enabled) return;
     this.enabled = enabled;
