@@ -16,6 +16,7 @@ const SUPERSEDED_SUBTITLES_V25 = new Set([
 
 // Title art landmarks: the logo runs ~y75-390 and the four faces ~y425-545,
 // so all chrome is kept above, between, or below those bands.
+const HEADER_HEIGHT_V25 = 66;
 const STATUS_ROW_Y_V25 = 404;
 const GUEST_BUTTON_Y_V25 = 576;
 const WALLET_BUTTON_Y_V25 = 632;
@@ -37,11 +38,12 @@ export default class TitleSceneNewestV25 extends TitleSceneNewestV24 {
 
   relayoutTitleV25() {
     this.dropSupersededChromeV25();
-    this.removeHeaderChromeV25();
+    this.buildHeaderV25();
     this.layoutStatusRowV25();
     this.shrinkModeButtonsV25();
     this.ensureMusicToggleV25();
-    // Runs last: panels only land on top of each other once buttons are placed.
+    // Runs last: panels only land on top of each other once the header has
+    // repositioned this call's freshly created buttons.
     this.dedupeCoincidentPanelsV25();
   }
 
@@ -93,25 +95,31 @@ export default class TitleSceneNewestV25 extends TitleSceneNewestV24 {
     return this.children.list.find((o) => o.type === 'Text' && predicate(o.text ?? ''));
   }
 
-  // Remove the top chrome entirely: the version banner, access-tier line, the
-  // $WILD mint address + verify note, and the COPY / SOLSCAN buttons. The logo,
-  // the PLAY/CONNECT menu, the status lines, and the music toggle remain.
-  removeHeaderChromeV25() {
-    this.headerBarV25?.destroy();
-    this.headerRuleV25?.destroy();
+  // Pack the version, access tiers, mint address, and both token buttons into
+  // one slim strip above the logo.
+  buildHeaderV25() {
+    this.headerBarV25 = this.add
+      .rectangle(GAME_W / 2, HEADER_HEIGHT_V25 / 2, GAME_W, HEADER_HEIGHT_V25, 0x05050a, 0.9)
+      .setDepth(76);
+    this.headerRuleV25 = this.add
+      .rectangle(GAME_W / 2, HEADER_HEIGHT_V25, GAME_W, 2, 0xffd23f, 0.8)
+      .setDepth(77);
 
-    this.findTextV25((t) => t.startsWith('NEWEST V24'))?.destroy();
-    this.findTextV25((t) => t.startsWith('GUEST: 1 LEVEL'))?.destroy();
-    this.findTextV25((t) => t.startsWith('$WILD MINT'))?.destroy();
-    this.copyStatusV24?.destroy();
-    this.copyStatusV24 = null;
+    const place = (object, x, y, fontSize, color) => {
+      object?.setOrigin(0, 0).setPosition(x, y).setFontSize(fontSize)
+        .setStroke('#000000', 3).setColor(color).setDepth(80);
+    };
+    place(this.findTextV25((t) => t.startsWith('NEWEST V24')), 20, 7, 13, '#ffd86b');
+    place(this.findTextV25((t) => t.startsWith('GUEST: 1 LEVEL')), 20, 26, 11, '#ffffff');
+    place(this.findTextV25((t) => t.startsWith('$WILD MINT')), 20, 44, 11, '#fff2a8');
+    place(this.copyStatusV24, 440, 45, 10, '#ffcf66');
 
-    this.removeButtonV25('COPY FULL $WILD CA');
-    this.removeButtonV25('VIEW VERIFIED SOLSCAN');
+    this.moveHeaderButtonV25('COPY FULL $WILD CA', 1000, 20);
+    this.moveHeaderButtonV25('VIEW VERIFIED SOLSCAN', 1000, 48);
   }
 
-  // Each V24 token button is a 270-wide panel plus a centred label; destroy both.
-  removeButtonV25(labelText) {
+  // The V24 buttons are a 270x38 panel plus a centred label; shrink both.
+  moveHeaderButtonV25(labelText, x, y) {
     const label = this.findTextV25((text) => text === labelText);
     if (!label) return;
     const panel = this.children.list.find(
@@ -120,8 +128,9 @@ export default class TitleSceneNewestV25 extends TitleSceneNewestV24 {
         && Math.round(o.x) === Math.round(label.x)
         && Math.round(o.y) === Math.round(label.y),
     );
-    panel?.destroy();
-    label.destroy();
+    panel?.setPosition(x, y).setSize(200, 24).setDepth(78)
+      .setInteractive({ useHandCursor: true });
+    label.setOrigin(0.5).setPosition(x, y).setFontSize(11).setDepth(79);
   }
 
   // Stacked, these three ran down over the middle Wildcards' heads. One row in
