@@ -8,14 +8,17 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="Wildcards: Street Chaos — a Solana-powered pixel-art beat-'em-up.">
+  <meta name="description" content="Wildcards: Street Chaos Seeker — a Solana-powered pixel-art beat-'em-up.">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/wildcards-seeker-icon.svg" type="image/svg+xml">
   <title>Wildcards: Street Chaos Seeker</title>
   <style>
     html,body{margin:0;background:#000;height:100%;overflow:hidden;overscroll-behavior:none}
-    body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left)}
-    #game{height:100%;display:grid;place-items:center;touch-action:none}
+    /* The game is centred by Phaser's CENTER_BOTH, which sets margins on the
+       canvas. Neither CSS centring nor safe-area padding belongs here: both
+       stack on those margins and push the game down the screen. The canvas is
+       letterboxed on black anyway, so a notch never covers gameplay. */
+    #game{height:100%;touch-action:none}
   </style>
 </head>
 <body>

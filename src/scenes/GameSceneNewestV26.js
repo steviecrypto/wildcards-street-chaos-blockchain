@@ -2,6 +2,8 @@ import { GAME_H, GAME_W } from '../constants.js';
 import { musicServiceV25 } from '../audio/MusicServiceV25.js';
 import { soundServiceV26 } from '../audio/SoundServiceV26.js';
 import PlayerV26 from '../entities/PlayerV26.js';
+import PlayerControlsV26 from '../input/PlayerControlsV26.js';
+import { touchInputV26 } from '../input/TouchInputV26.js';
 import GameSceneNewestV25 from './GameSceneNewestV25.js';
 
 // Which swing sound each attack state uses. Combo punches all share the punch
@@ -16,6 +18,9 @@ export default class GameSceneNewestV26 extends GameSceneNewestV25 {
     super.create(data);
     Object.setPrototypeOf(this.player, PlayerV26.prototype);
     this.player.victoryPoseV26 = false;
+    // The player builds its own keyboard/gamepad controls; wrap them so the
+    // on-screen pad feeds the same input each frame.
+    this.player.controls = new PlayerControlsV26(this.player.controls);
     soundServiceV26.attach(this);
 
     this.pausedV26 = false;
@@ -65,6 +70,8 @@ export default class GameSceneNewestV26 extends GameSceneNewestV25 {
 
     if (this.pausedV26) {
       musicServiceV25.pause();
+      // Drop any held direction so the player does not walk off on resume.
+      touchInputV26.reset();
       this.showPauseOverlayV26();
     } else {
       musicServiceV25.resume();

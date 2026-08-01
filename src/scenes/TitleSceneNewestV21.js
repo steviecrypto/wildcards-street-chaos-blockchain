@@ -21,7 +21,7 @@ export default class TitleSceneNewestV21 extends Phaser.Scene {
     this.introOverlayV21 = createHtmlVideoOverlayV19({
       source: '/assets/loading/loading_page_source_v16.mp4',
       muted: true,
-      label: 'ENTER / SPACE TO SKIP',
+      label: 'TAP OR PRESS ENTER TO SKIP',
       onFinish: () => this.showWalletScreenV21(),
     });
 
