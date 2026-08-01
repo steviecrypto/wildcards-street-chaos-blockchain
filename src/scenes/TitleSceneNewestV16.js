@@ -14,7 +14,7 @@ export default class TitleSceneNewestV16 extends Phaser.Scene {
       .setDisplaySize(GAME_W, GAME_H)
       .setDepth(10)
       .setMute(true);
-    this.skipTextV16 = this.add.text(GAME_W - 22, GAME_H - 20, 'ENTER / SPACE TO SKIP', {
+    this.skipTextV16 = this.add.text(GAME_W - 22, GAME_H - 20, 'TAP OR PRESS ENTER TO SKIP', {
       fontFamily: 'monospace', fontSize: 17, fontStyle: 'bold',
       color: '#ffffff', stroke: '#000000', strokeThickness: 5,
     }).setOrigin(1, 1).setDepth(20).setAlpha(0);
