@@ -5,7 +5,10 @@
 <title>Wildcards: Street Chaos — V24 Verified $WILD Edition</title>
 <style>
   html,body{margin:0;background:#000;height:100%;overflow:hidden}
-  #game{height:100%;display:grid;place-items:center}
+  /* No CSS centering here: Phaser's CENTER_BOTH already sets centring margins
+     on the canvas, and grid centring stacked on top of that pushed the game
+     down the screen on phone aspect ratios. */
+  #game{height:100%}
 </style>
 <div id="game"></div>
 <script type="module" src="/src/main-newest-v24.js"></script>
