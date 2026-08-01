@@ -1,4 +1,6 @@
 import { GAME_H } from '../constants.js';
+import { isTouchDeviceV26 } from '../input/TouchInputV26.js';
+import { createTouchControlsV26 } from '../ui/TouchControlsV26.js';
 import HudSceneNewestV25 from './HudSceneNewestV25.js';
 
 // The HUD runs as its own scene and is not frozen while the game is paused,
@@ -21,6 +23,24 @@ export default class HudSceneNewestV26 extends HudSceneNewestV25 {
 
     this.pauseButtonV26.on('pointerdown', () => this.gameSceneV26()?.togglePauseV26());
     this.syncPauseLabelV26();
+
+    if (isTouchDeviceV26()) {
+      this.touchControlsV26 = createTouchControlsV26(this);
+      this.enlargeTouchTargetsV26();
+    }
+  }
+
+  // The sound and pause labels are sized for a mouse; give thumbs a bigger
+  // target on phones.
+  enlargeTouchTargetsV26() {
+    for (const label of [this.soundToggleV25, this.pauseButtonV26]) {
+      label?.setFontSize(18).setPadding({ x: 14, y: 10 });
+    }
+    // Re-space the pause button, which was positioned against the smaller
+    // desktop sound toggle.
+    if (this.soundToggleV25 && this.pauseButtonV26) {
+      this.pauseButtonV26.setX(this.soundToggleV25.x + this.soundToggleV25.displayWidth + 14);
+    }
   }
 
   gameSceneV26() {

@@ -20,7 +20,7 @@ export default class HudSceneNewestV25 extends HudSceneNewestV23 {
     super.create(data);
     this.removeVersionBannersV25();
     // Bottom-left: the top bar and the bottom-right controls line are taken.
-    createMusicToggleV25(this, 14, GAME_H - 12);
+    this.soundToggleV25 = createMusicToggleV25(this, 14, GAME_H - 12);
   }
 
   removeVersionBannersV25() {
