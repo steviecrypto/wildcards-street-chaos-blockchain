@@ -1,11 +1,13 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
-      "package_name": "app.vercel.wildcards.seeker",
+      "package_name": "com.wildcards.streetchaos.seeker",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_SHA256_FROM_bubblewrap_fingerprint_list"
+        "CB:36:FD:AE:86:E8:D3:36:C6:E8:F2:BB:E5:C2:4C:8F:3C:27:CA:EB:ED:F1:3D:D4:93:BF:85:D9:04:DA:C6:7E"
       ]
     }
   }
