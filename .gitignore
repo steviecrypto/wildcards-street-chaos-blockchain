@@ -5,3 +5,8 @@ scratch/
 .claude/settings.local.json
 .vercel/
 __pycache__/
+
+# Android signing keys and TWA build output - never commit
+android/*.keystore
+android/*.jks
+android/twa/
