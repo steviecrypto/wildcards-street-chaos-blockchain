@@ -1,0 +1,42 @@
+{
+  "packageId": "com.wildcards.streetchaos.seeker",
+  "host": "wildcards-street-chaos-seeker.vercel.app",
+  "name": "Wildcards: Street Chaos Seeker",
+  "launcherName": "Chaos Seeker",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "themeColor": "#09030f",
+  "themeColorDark": "#09030f",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#000000",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://wildcards-street-chaos-seeker.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://wildcards-street-chaos-seeker.vercel.app/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "C:\\Users\\Stevie\\keys\\seeker-release.keystore",
+    "alias": "seeker"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://wildcards-street-chaos-seeker.vercel.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://wildcards-street-chaos-seeker.vercel.app/",
+  "minSdkVersion": 21,
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}
