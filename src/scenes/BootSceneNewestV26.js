@@ -5,7 +5,9 @@ export default class BootSceneNewestV26 extends BootSceneNewestV25 {
   preload() {
     super.preload();
     for (const sfx of Object.values(SFX_V26)) {
-      this.load.audio(sfx.key, `assets/audio/${sfx.file}`);
+      sfx.keys.forEach((key, index) => {
+        this.load.audio(key, `assets/audio/${sfx.files[index]}`);
+      });
     }
   }
 }

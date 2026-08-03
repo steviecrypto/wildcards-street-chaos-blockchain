@@ -69,7 +69,8 @@ export default class PlayerSmoothV7 {
           this.pendingHits.push({ move: 'smoke_super_v7', at: now + 780 });
           this.scene.beginMrStevieSmokeV7?.(this);
         } else {
-          this.hp = Math.max(1, this.hp - 8);
+          // Per-character override; falls back to the original shared cost.
+          this.hp = Math.max(1, this.hp - (this.superHpCostV26 ?? 8));
           for (let i = 0; i < 5; i += 1) {
             this.pendingHits.push({ move: 'super', at: now + 150 + i * 200 });
           }

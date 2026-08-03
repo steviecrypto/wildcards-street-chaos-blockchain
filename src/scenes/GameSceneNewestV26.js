@@ -1,6 +1,8 @@
 import { GAME_H, GAME_W } from '../constants.js';
 import { musicServiceV25 } from '../audio/MusicServiceV25.js';
 import { soundServiceV26 } from '../audio/SoundServiceV26.js';
+import { TACO_PRESENTATION_V26 } from '../config/tacoPresentationV26.js';
+import MiniHemiV26 from '../entities/MiniHemiV26.js';
 import PlayerV26 from '../entities/PlayerV26.js';
 import PlayerControlsV26 from '../input/PlayerControlsV26.js';
 import { touchInputV26 } from '../input/TouchInputV26.js';
@@ -13,6 +15,10 @@ const ATTACK_SFX_V26 = {
   kick: 'kick', jumpkick: 'kick',
 };
 
+// Nice Stems was expensive for what it did, so Gully pays less life for it.
+// Other fighters keep the shared cost of 8.
+const GULLY_SUPER_HP_COST_V26 = 4;
+
 export default class GameSceneNewestV26 extends GameSceneNewestV25 {
   create(data = {}) {
     super.create(data);
@@ -21,6 +27,7 @@ export default class GameSceneNewestV26 extends GameSceneNewestV25 {
     // The player builds its own keyboard/gamepad controls; wrap them so the
     // on-screen pad feeds the same input each frame.
     this.player.controls = new PlayerControlsV26(this.player.controls);
+    if (this.player.key === 'gully') this.player.superHpCostV26 = GULLY_SUPER_HP_COST_V26;
     soundServiceV26.attach(this);
 
     this.pausedV26 = false;
@@ -93,6 +100,68 @@ export default class GameSceneNewestV26 extends GameSceneNewestV25 {
       color: '#ffffff', stroke: '#000000', strokeThickness: 6,
     }).setOrigin(0.5));
     this.pauseLayerV26 = layer;
+  }
+
+  // The swarm is built by the V20 scene; swap each mini onto the smarter
+  // prototype so they spread out and brawl instead of walking as one mob.
+  releaseMiniHemiSwarmV12(now) {
+    super.releaseMiniHemiSwarmV12(now);
+    for (const mini of this.miniHemisV12 ?? []) {
+      Object.setPrototypeOf(mini, MiniHemiV26.prototype);
+    }
+  }
+
+  // Rebuilt rather than tweaked: the V20 version hard-codes every size, so the
+  // marker has to be laid out again to shrink as one piece.
+  installVisibleTacoV20(taco) {
+    const t = TACO_PRESENTATION_V26;
+    taco.sprite
+      .setTexture(t.pickupTexture)
+      .setScale(t.pickupScale)
+      .setDepth(taco.y + 2);
+    taco.glow.setDisplaySize(t.glowWidth, t.glowHeight).setAlpha(t.glowAlpha);
+    taco.shadow.setDisplaySize(t.shadowWidth, t.shadowHeight);
+
+    const beacon = this.add
+      .rectangle(taco.x, taco.y + t.beaconOffsetY, t.beaconWidth, t.beaconHeight, 0xffd23f, 0.2)
+      .setDepth(taco.y - 3)
+      .setBlendMode('ADD');
+    const ring = this.add
+      .ellipse(taco.x, taco.y + t.ringOffsetY, t.ringWidth, t.ringHeight, 0xffd23f, 0)
+      .setStrokeStyle(3, 0xffd23f, 0.85)
+      .setDepth(taco.y + 1);
+    const label = this.add.text(taco.x, taco.y + t.labelOffsetY, t.markerText, {
+      fontFamily: 'monospace', fontSize: t.labelFontSize, fontStyle: 'bold',
+      color: '#fff36b', stroke: '#5b1700', strokeThickness: 5,
+    }).setOrigin(0.5).setDepth(taco.y + 3);
+
+    const beaconTween = this.tweens.add({
+      targets: [beacon, ring],
+      alpha: { from: 0.2, to: 0.7 },
+      scaleX: { from: 0.85, to: 1.1 },
+      duration: 480,
+      ease: 'Sine.easeInOut',
+      yoyo: true,
+      repeat: -1,
+    });
+    const labelTween = this.tweens.add({
+      targets: label,
+      y: taco.y + t.labelOffsetY - 8,
+      duration: 620,
+      ease: 'Sine.easeInOut',
+      yoyo: true,
+      repeat: -1,
+    });
+
+    const baseDestroy = taco.destroy.bind(taco);
+    taco.destroy = () => {
+      beaconTween.stop();
+      labelTween.stop();
+      beacon.destroy();
+      ring.destroy();
+      label.destroy();
+      baseDestroy();
+    };
   }
 
   stageClear() {
