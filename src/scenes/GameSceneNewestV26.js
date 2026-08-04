@@ -57,6 +57,11 @@ export default class GameSceneNewestV26 extends GameSceneNewestV25 {
   playAttackSfxV26(previousState) {
     const state = this.player?.sm?.state;
     if (state === previousState) return;
+    // Each fighter has their own super sound; everyone shares the swing sounds.
+    if (state === 'super') {
+      soundServiceV26.playSuper(this.player.key);
+      return;
+    }
     const sfx = ATTACK_SFX_V26[state];
     if (sfx) soundServiceV26.play(sfx);
   }
