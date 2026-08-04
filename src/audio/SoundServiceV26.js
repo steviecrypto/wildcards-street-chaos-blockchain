@@ -17,8 +17,11 @@ const variants = (prefix, count, file, volume) => ({
 const superSfx = (character) => ({
   keys: [`sfx_super_${character}_v26`],
   files: [`super-${character}.mp3`],
-  volume: 0.8,
+  volume: 1,
 });
+
+// How far the music drops while a super plays.
+const SUPER_MUSIC_DUCK_V26 = 0.28;
 
 export const SUPER_CHARACTERS_V26 = ['wetguy', 'gully', 'mrstevie', 'hemi'];
 
@@ -48,22 +51,34 @@ class SoundServiceV26 {
     return sfx.keys[index];
   }
 
-  // A super is a one-off signature sound, so cut any still-ringing previous
-  // one rather than letting two overlap.
+  // A super is a one-off signature sound: it plays at full volume with the
+  // music pulled down under it, and cuts any still-ringing previous one rather
+  // than letting two overlap.
   playSuper(character) {
-    const name = `super_${character}`;
-    if (!SFX_V26[name]) return;
+    const sfx = SFX_V26[`super_${character}`];
+    if (!sfx || !this.manager || this.manager.locked || !musicServiceV25.enabled) return;
+    const key = sfx.keys[0];
+    if (!this.manager.game?.cache?.audio?.exists?.(key)) return;
+
     this.stopSupers();
-    this.play(name);
+    const sound = this.manager.add(key, { volume: sfx.volume });
+    this.currentSuperV26 = sound;
+    musicServiceV25.duck(SUPER_MUSIC_DUCK_V26);
+
+    const restore = () => {
+      musicServiceV25.unduck();
+      if (this.currentSuperV26 === sound) this.currentSuperV26 = null;
+      sound.destroy();
+    };
+    sound.once('complete', restore);
+    sound.once('stop', restore);
+    sound.play();
   }
 
   stopSupers() {
-    if (!this.manager) return;
-    for (const character of SUPER_CHARACTERS_V26) {
-      for (const key of SFX_V26[`super_${character}`].keys) {
-        this.manager.getAll?.(key)?.forEach((sound) => sound.stop());
-      }
-    }
+    // Stopping fires the listener above, which restores the music volume.
+    this.currentSuperV26?.stop();
+    this.currentSuperV26 = null;
   }
 
   play(name) {

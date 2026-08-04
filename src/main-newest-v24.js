@@ -4,6 +4,7 @@ import { walletSessionV21 } from './solana/WalletSessionV21.js';
 import { solanaBalanceServiceV22 } from './solana/SolanaBalanceServiceV22.js';
 import { walletAccessServiceV23 } from './solana/WalletAccessServiceV23.js';
 import { musicServiceV25 } from './audio/MusicServiceV25.js';
+import { soundServiceV26 } from './audio/SoundServiceV26.js';
 import BootSceneNewestV26 from './scenes/BootSceneNewestV26.js';
 import GameSceneNewestV26 from './scenes/GameSceneNewestV26.js';
 import HudSceneNewestV26 from './scenes/HudSceneNewestV26.js';
@@ -17,6 +18,7 @@ window.WILDCARDS_WALLET = walletSessionV21;
 window.WILDCARDS_BALANCES = solanaBalanceServiceV22;
 window.WILDCARDS_ACCESS = walletAccessServiceV23;
 window.WILDCARDS_MUSIC = musicServiceV25;
+window.WILDCARDS_SFX = soundServiceV26;
 window.game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',

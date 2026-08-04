@@ -73,6 +73,22 @@ class MusicServiceV25 {
     for (const sound of this.sounds.values()) if (sound.isPlaying) sound.stop();
   }
 
+  // Drop the music under a super move so the fighter's signature sound cuts
+  // through, then bring it straight back.
+  duck(factor = 0.3) {
+    for (const [name, sound] of this.sounds) {
+      const track = MUSIC_TRACKS_V25[name];
+      if (track) sound.setVolume(track.volume * factor);
+    }
+  }
+
+  unduck() {
+    for (const [name, sound] of this.sounds) {
+      const track = MUSIC_TRACKS_V25[name];
+      if (track) sound.setVolume(track.volume);
+    }
+  }
+
   // Used by the in-game pause screen, which resumes the same track mid-bar
   // rather than restarting it.
   pause() {
