@@ -13,11 +13,18 @@ import MiniHemiV20 from './MiniHemiV20.js';
 const ENGAGE_X = 74;          // was 62 - start swinging a little sooner
 const ENGAGE_Y = 46;
 const ATTACK_GAP_MS = 300;    // was 620 + index*90 - a real flurry
-const ATTACKS_PER_MINI = 8;   // was 4 - keeps them fighting for their lifespan
+const ATTACKS_PER_MINI = 18;  // was 4; high enough that the timer ends them
 const FLANK_X = 44;
 const SHADOW_BOX_GAP_MS = 620;
+// Base lifespan is 5.6s, but at the faster attack cadence the old attack cap
+// retired them in about half that. Keep the swarm on screen longer.
+//
+// Applied by the scene when it swaps each mini onto this prototype - that
+// happens after construction, so a constructor here would never run.
+export const EXTRA_LIFESPAN_MS_V26 = 3200;
 
 export default class MiniHemiV26 extends MiniHemiV20 {
+
   // Spread across targets so the swarm covers the screen instead of dogpiling.
   pickTargetV26(enemies) {
     const targets = enemies.filter((enemy) => !enemy.dying && !enemy.gone);

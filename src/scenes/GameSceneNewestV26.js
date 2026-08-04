@@ -2,7 +2,7 @@ import { GAME_H, GAME_W } from '../constants.js';
 import { musicServiceV25 } from '../audio/MusicServiceV25.js';
 import { soundServiceV26 } from '../audio/SoundServiceV26.js';
 import { TACO_PRESENTATION_V26 } from '../config/tacoPresentationV26.js';
-import MiniHemiV26 from '../entities/MiniHemiV26.js';
+import MiniHemiV26, { EXTRA_LIFESPAN_MS_V26 } from '../entities/MiniHemiV26.js';
 import PlayerV26 from '../entities/PlayerV26.js';
 import PlayerControlsV26 from '../input/PlayerControlsV26.js';
 import { touchInputV26 } from '../input/TouchInputV26.js';
@@ -84,9 +84,15 @@ export default class GameSceneNewestV26 extends GameSceneNewestV25 {
       musicServiceV25.pause();
       // Drop any held direction so the player does not walk off on resume.
       touchInputV26.reset();
+      // The countdown and the wave spawner are clock events, not update() work,
+      // so freezing the flag alone left the timer running while paused.
+      this.time.paused = true;
+      this.tweens.pauseAll();
       this.showPauseOverlayV26();
     } else {
       musicServiceV25.resume();
+      this.time.paused = false;
+      this.tweens.resumeAll();
       this.pauseLayerV26?.destroy();
       this.pauseLayerV26 = null;
     }
@@ -113,6 +119,7 @@ export default class GameSceneNewestV26 extends GameSceneNewestV25 {
     super.releaseMiniHemiSwarmV12(now);
     for (const mini of this.miniHemisV12 ?? []) {
       Object.setPrototypeOf(mini, MiniHemiV26.prototype);
+      mini.expiresAt += EXTRA_LIFESPAN_MS_V26;
     }
   }
 
